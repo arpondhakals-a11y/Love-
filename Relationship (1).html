@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Relationship Reflection</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+    body { font-family: Arial, sans-serif; background: linear-gradient(135deg,#ffd6e0,#fcbad3); padding:20px; }
+    .card { background:#fff; max-width:750px; margin:auto; padding:20px; border-radius:15px; box-shadow:0 10px 25px rgba(0,0,0,.2); }
+    h2 { text-align:center; }
+    .q { margin:18px 0; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+    label { display:block; margin:6px 0; cursor: pointer; }
+    button { width:100%; padding:14px; border:none; border-radius:10px; background:#ff4d6d; color:#fff; font-size:17px; cursor:pointer; }
+    button:hover { background:#e63958; }
+    #thankyou { text-align:center; font-size:18px; color:#ff4d6d; display:none; margin-top:20px; }
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Relationship Reflection</h2>
+    <p style="text-align:center">Please answer honestly. No results will be shown here.</p>
+
+    <form id="reflectionForm" action="https://formspree.io/f/xojjkgbv" method="POST">
+        <input type="hidden" name="_subject" value="New Relationship Reflection Response">
+        <input type="hidden" name="_replyto" value="arpondhakals@gmail.com">
+
+        <div id="questions-container"></div>
+
+        <button type="submit">Submit Reflection</button>
+    </form>
+    <div id="thankyou">Thank you for submitting your response!</div>
+</div>
+
+<script>
+const questions = [
+    "When replies are late, I feel:", "My mood during the day:", "I think about them:",
+    "Emotional safety with them:", "When they are busy:", "I check my phone for messages:",
+    "If they don’t reassure me:", "Our communication feels:", "I feel valued when:",
+    "When conflict happens:", "My happiness without them:", "I imagine a future:",
+    "When they need space:", "I trust them:", "I feel jealous when:",
+    "Our bond feels:", "I feel loved when:", "I stay because:",
+    "If they pull back:", "I feel secure:", "My self-worth depends on:",
+    "I feel calm after talking:", "When plans change:", "I feel heard:",
+    "Our relationship feels:", "I can focus on my goals:", "I feel chosen:",
+    "Love feels like:", "If they don’t text first:", "Overall this connection feels:"
+];
+
+const options = ["Very anxious", "Restless", "Mostly calm", "Calm & trusting"];
+const container = document.getElementById('questions-container');
+
+questions.forEach((q, i) => {
+    let html = `<div class="q"><b>${i + 1}. ${q}</b>`;
+    options.forEach(opt => {
+        html += `<label>
+                    <input type="radio" name="Question_${i + 1}" value="${opt}" required>
+                    ${opt}
+                 </label>`;
+    });
+    html += `</div>`;
+    container.innerHTML += html;
+});
+
+// Handle thank you message after submit
+document.getElementById('reflectionForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const form = e.target;
+    fetch(form.action, {
+        method: form.method,
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+    }).then(response => {
+        if (response.ok) {
+            form.style.display = 'none';
+            document.getElementById('thankyou').style.display = 'block';
+        } else {
+            alert('Submission failed. Please try again.');
+        }
+    }).catch(error => alert('Submission failed. Please try again.'));
+});
+</script>
+
+</body>
+</html>
